@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243f9e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
 <title>Hostel Hisab — 4 Dost</title>
 <style>
 :root{--bg:#f3f6fc;--card:#fff;--ink:#172033;--muted:#68738a;--blue:#315ee8;--line:#e5eaf3;--green:#13845b;--red:#c33d4b}
@@ -72,4 +72,9 @@ $("add").onclick=async()=>{const amount=Number($("amount").value);if(!Number.isF
 $("leave").onclick=()=>{if(stopGroup)stopGroup();if(stopExpenses)stopExpenses();location.hash="";groupId="";expenses=[];showSetup("You left this group on this device. Open the invite link again to rejoin.");status("Not connected")};
 $("date").value=new Date().toISOString().slice(0,10);
 try{const firebaseApp=initializeApp(firebaseConfig);firestore=getFirestore(firebaseApp);const auth=getAuth(firebaseApp);await signInAnonymously(auth);status("Connected");if(groupId)await connectGroup(groupId);else showSetup()}catch(e){showSetup("Firebase setup error: "+e.message+" Check Anonymous Authentication and Firestore rules.");status("Setup required");console.error(e)}
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+}
+</script>
+</body></html>
