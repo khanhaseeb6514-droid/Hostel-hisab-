@@ -7,44 +7,29 @@
 :root{--bg:#f3f6fc;--card:#fff;--ink:#172033;--muted:#68738a;--blue:#315ee8;--line:#e5eaf3;--green:#13845b;--red:#c33d4b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial,sans-serif;color:var(--ink)}
 main{max-width:760px;margin:auto;padding:18px 14px 42px}.hero{background:linear-gradient(135deg,#243f9e,#4978f0);color:white;padding:22px;border-radius:20px}.hero h1{margin:0 0 5px}.hero p{margin:0;opacity:.9}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 4px 18px #18254a08}
-h2{font-size:18px;margin:0 0 12px}.grid,.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}label{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 4px 18px #18254a08}h2{font-size:18px;margin:0 0 12px}
+.grid,.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}label{font-size:13px;color:var(--muted)}
 input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #d8deea;background:white;color:var(--ink);min-width:0}button{background:var(--blue);color:white;border:0;font-weight:650;cursor:pointer}.wide{width:100%}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f7ff;border-radius:12px;padding:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:3px}
 .person,.expense{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.person:last-child,.expense:last-child{border:0}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
-.muted,.note{font-size:12px;color:var(--muted);line-height:1.5}.note{margin:9px 0 0}.empty{text-align:center;color:var(--muted);padding:14px}
-#app{display:none}.share{background:#edf2ff;color:#2347b9}.danger{background:#fff0f1;color:var(--red)}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.muted,.note{font-size:12px;color:var(--muted);line-height:1.5}.note{margin:9px 0 0}.empty{text-align:center;color:var(--muted);padding:14px}#app{display:none}.share{background:#edf2ff;color:#2347b9}.danger{background:#fff0f1;color:var(--red)}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 @media(max-width:480px){.grid,.names{grid-template-columns:1fr}.hero h1{font-size:23px}}
 </style>
 </head>
 <body><main>
 <div class="hero"><div class="topline"><div><h1>🏠 Hostel Hisab</h1><p>4 doston ka shared kharcha tracker</p></div><span id="sync" style="font-size:12px">Connecting…</span></div></div>
-<section class="card" id="setup">
-<h2>Apna hostel group banayein</h2>
-<p class="muted">Ek dost group banaye aur invite link baqi 3 doston ko WhatsApp par bheje.</p>
-<button class="wide" id="create">Create New Group</button>
-<p class="note" id="setupMsg">Agar aapko invite link mila hai, us link ko isi browser mein open karein.</p>
-</section>
+<section class="card" id="setup"><h2>Apna hostel group banayein</h2><p class="muted">Ek dost group banaye aur invite link baqi 3 doston ko WhatsApp par bheje.</p><button class="wide" id="create">Create New Group</button><p class="note" id="setupMsg">Agar aapko invite link mila hai, us link ko isi browser mein open karein.</p></section>
 <div id="app">
 <section class="card"><div class="topline"><h2>👥 Group members</h2><button class="share" id="share">Copy Invite Link</button></div><div class="names" id="names"></div><button class="wide" id="saveNames">Save Names</button><p class="note">Group mein 4 members ke naam yahan set karein. Invite link share karne se sab isi group mein aayenge.</p></section>
-<section class="card"><h2>➕ Add expense</h2><div class="grid">
-<div class="field"><label>Paid by</label><select id="payer"></select></div>
-<div class="field"><label>Amount (PKR)</label><input id="amount" type="number" min="1" placeholder="e.g. 1200"></div>
-<div class="field"><label>Category</label><select id="category"><option>Grocery / Rashan</option><option>Meal / Khana</option><option>Tea / Drinks</option><option>Snacks</option><option>Other</option></select></div>
-<div class="field"><label>Date</label><input id="date" type="date"></div></div>
-<div class="field"><label>Details (optional)</label><input id="details" placeholder="Milk, bread, eggs..."></div>
-<button class="wide" id="add">Add Expense</button><p class="note">Har expense 4 doston mein equally divide hoga.</p></section>
+<section class="card"><h2>➕ Add expense</h2><div class="grid"><div class="field"><label>Paid by</label><select id="payer"></select></div><div class="field"><label>Amount (PKR)</label><input id="amount" type="number" min="1" placeholder="e.g. 1200"></div><div class="field"><label>Category</label><select id="category"><option>Grocery / Rashan</option><option>Meal / Khana</option><option>Tea / Drinks</option><option>Snacks</option><option>Other</option></select></div><div class="field"><label>Date</label><input id="date" type="date"></div></div><div class="field"><label>Details (optional)</label><input id="details" placeholder="Milk, bread, eggs..."></div><button class="wide" id="add">Add Expense</button><p class="note">Har expense 4 doston mein equally divide hoga.</p></section>
 <section class="card"><h2>📊 Shared balance</h2><div class="stats"><div class="stat"><small>Total expense</small><strong id="total">Rs. 0</strong></div><div class="stat"><small>Each person's share</small><strong id="shareAmt">Rs. 0</strong></div></div><div id="balances"></div></section>
 <section class="card"><h2>🧾 Expense history</h2><div id="expenses" class="empty">No expenses yet.</div></section>
 <section class="card"><button class="wide danger" id="leave">Leave this group on this device</button><p class="note">Group data online shared rahega. Invite link rakh kar dobara join kar sakte hain.</p></section>
-</div>
-</main>
+</div></main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-// STEP 1: Replace these values with your Firebase project's web app configuration.
 const firebaseConfig = {
   apiKey: "AIzaSyDX6_f6taBKEhzVRlAZYKPv3wwwpjUvuRk",
   authDomain: "hostel-hisab-dcafa.firebaseapp.com",
@@ -56,48 +41,35 @@ const firebaseConfig = {
 };
 const $ = id => document.getElementById(id);
 const defaults = ["Dost 1","Dost 2","Dost 3","Dost 4"];
-let db, auth, groupId = location.hash.slice(1), group = {names:defaults}, expenses=[];
-let stopGroup=null, stopExpenses=null;
-const money = n => "Rs. " + Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
-const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function status(s){$("sync").textContent=s;}
-function showSetup(msg){$("setup").style.display="block";$("app").style.display="none";if(msg)$("setupMsg").textContent=msg;}
-function showApp(){$("setup").style.display="none";$("app").style.display="block";}
+let firestore, groupId=location.hash.slice(1), group={names:defaults}, expenses=[], stopGroup=null, stopExpenses=null;
+const money=n=>"Rs. "+Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function status(s){$("sync").textContent=s}
+function showSetup(msg){$("setup").style.display="block";$("app").style.display="none";if(msg)$("setupMsg").textContent=msg}
+function showApp(){$("setup").style.display="none";$("app").style.display="block"}
 function render(){
  const names=group.names||defaults;
  $("names").innerHTML=names.map((n,i)=>`<div class="field"><label>Friend ${i+1}</label><input id="nm${i}" maxlength="30" value="${esc(n)}"></div>`).join("");
  $("payer").innerHTML=names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
  const total=expenses.reduce((s,e)=>s+Number(e.amount||0),0), each=total/4;
  $("total").textContent=money(total);$("shareAmt").textContent=money(each);
- const paid=[0,0,0,0];expenses.forEach(e=>{if(e.payer>=0&&e.payer<4)paid[e.payer]+=Number(e.amount||0)});
+ const paid=[0,0,0,0];expenses.forEach(e=>{if(Number.isInteger(e.payer)&&e.payer>=0&&e.payer<4)paid[e.payer]+=Number(e.amount||0)});
  $("balances").innerHTML=names.map((n,i)=>{const b=paid[i]-each;return `<div class="person"><span><b>${esc(n)}</b><small class="muted" style="display:block">Paid ${money(paid[i])} · Share ${money(each)}</small></span><span class="${b>=0?'good':'bad'}">${b>=0?'Gets back ':'Owes '}${money(Math.abs(b))}</span></div>`}).join("");
- const box=$("expenses");
- if(!expenses.length){box.className="empty";box.textContent="No expenses yet.";}
- else{box.className="";box.innerHTML=[...expenses].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).map(e=>`<div class="expense"><div><b>${esc(e.details||e.category)}</b><small class="muted" style="display:block">${esc(names[e.payer]||"Member")} · ${esc(e.category)} · ${esc(e.date||"")}</small></div><div style="text-align:right;white-space:nowrap"><b>${money(e.amount)}</b><br><button class="danger" data-del="${esc(e.id)}" style="padding:6px 9px">Delete</button></div></div>`).join("");
- box.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{if(confirm("Delete this expense?"))await deleteDoc(doc(db,"groups",groupId,"expenses",b.dataset.del));}));}
+ const box=$("expenses");if(!expenses.length){box.className="empty";box.textContent="No expenses yet.";}else{box.className="";box.innerHTML=[...expenses].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).map(e=>`<div class="expense"><div><b>${esc(e.details||e.category)}</b><small class="muted" style="display:block">${esc(names[e.payer]||"Member")} · ${esc(e.category)} · ${esc(e.date||"")}</small></div><div style="text-align:right;white-space:nowrap"><b>${money(e.amount)}</b><br><button class="danger" data-del="${esc(e.id)}" style="padding:6px 9px">Delete</button></div></div>`).join("");box.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{if(confirm("Delete this expense?"))try{await deleteDoc(doc(firestore,"groups",groupId,"expenses",b.dataset.del))}catch(e){alert("Delete failed: "+e.message)}}));}
 }
 async function connectGroup(id){
- groupId=id;location.hash=id;showApp();status("Syncing…");
- if(stopGroup)stopGroup();if(stopExpenses)stopExpenses();
- const gref=doc(db,"groups",id);
- const snap=await getDoc(gref);
+ groupId=id;location.hash=id;showApp();status("Syncing…");if(stopGroup)stopGroup();if(stopExpenses)stopExpenses();
+ const groupRef=doc(firestore,"groups",id);const snap=await getDoc(groupRef);
  if(!snap.exists()){showSetup("This group link is not valid or the group has not been created.");return;}
- stopGroup=onSnapshot(gref,s=>{if(s.exists()){group=s.data();render();status("Live sync ✓");}},e=>status("Sync error"));
- stopExpenses=onSnapshot(query(collection(db,"groups",id,"expenses"),orderBy("createdAt","desc")),s=>{expenses=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>status("Sync error"));
+ stopGroup=onSnapshot(groupRef,s=>{if(s.exists()){group=s.data();render();status("Live sync ✓")}},e=>status("Sync error: "+e.message));
+ const expensesRef=collection(firestore,"groups",id,"expenses");
+ stopExpenses=onSnapshot(query(expensesRef,orderBy("createdAt","desc")),s=>{expenses=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>status("Sync error: "+e.message));
 }
-$("create").onclick=async()=>{
- try{status("Creating…");const id=crypto.randomUUID().replaceAll("-","");await setDoc(doc(db,"groups",id),{names:defaults,createdAt:serverTimestamp()});await connectGroup(id);}
- catch(e){alert("Could not create group: "+e.message);status("Offline");}
-};
-$("saveNames").onclick=async()=>{const names=[0,1,2,3].map(i=>$("nm"+i).value.trim()||defaults[i]);await setDoc(doc(db,"groups",groupId),{names},{merge:true});};
-$("share").onclick=async()=>{const url=location.origin+location.pathname+"#"+groupId;try{await navigator.clipboard.writeText(url);alert("Invite link copied. WhatsApp par share kar dein.");}catch{prompt("Copy this invite link:",url);}};
-$("add").onclick=async()=>{const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return;}await addDoc(collection(db,"groups",groupId,"expenses"),{payer:Number($("payer").value),amount,category:$("category").value,date:$("date").value,details:$("details").value.trim(),createdAt:serverTimestamp()});$("amount").value="";$("details").value="";};
-$("leave").onclick=()=>{if(stopGroup)stopGroup();if(stopExpenses)stopExpenses();location.hash="";groupId="";expenses=[];showSetup("You left this group on this device. Open the invite link again to rejoin.");status("Not connected");};
+$("create").onclick=async()=>{try{status("Creating…");const id=crypto.randomUUID().replaceAll("-","");await setDoc(doc(firestore,"groups",id),{names:defaults,createdAt:serverTimestamp()});await connectGroup(id)}catch(e){alert("Could not create group: "+e.message);status("Error")}};
+$("saveNames").onclick=async()=>{try{const names=[0,1,2,3].map(i=>$("nm"+i).value.trim()||defaults[i]);await setDoc(doc(firestore,"groups",groupId),{names},{merge:true})}catch(e){alert("Could not save names: "+e.message)}};
+$("share").onclick=async()=>{const url=location.origin+location.pathname+"#"+groupId;try{await navigator.clipboard.writeText(url);alert("Invite link copied. WhatsApp par share kar dein.")}catch{prompt("Copy this invite link:",url)}};
+$("add").onclick=async()=>{const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return}try{const expensesRef=collection(firestore,"groups",groupId,"expenses");await addDoc(expensesRef,{payer:Number($("payer").value),amount,category:$("category").value,date:$("date").value,details:$("details").value.trim(),createdAt:serverTimestamp()});$("amount").value="";$("details").value=""}catch(e){alert("Could not add expense: "+e.message)}};
+$("leave").onclick=()=>{if(stopGroup)stopGroup();if(stopExpenses)stopExpenses();location.hash="";groupId="";expenses=[];showSetup("You left this group on this device. Open the invite link again to rejoin.");status("Not connected")};
 $("date").value=new Date().toISOString().slice(0,10);
-try{
- if(firebaseConfig.apiKey==="PASTE_API_KEY")throw new Error("Firebase setup is required first.");
- const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);await signInAnonymously(auth);status("Connected");
- if(groupId)await connectGroup(groupId);else showSetup();
-}catch(e){showSetup("Online setup needed: add your Firebase config and enable Anonymous Authentication + Firestore. See README.");status("Setup required");console.error(e);}
-</script>
-</body></html>
+try{const firebaseApp=initializeApp(firebaseConfig);firestore=getFirestore(firebaseApp);const auth=getAuth(firebaseApp);await signInAnonymously(auth);status("Connected");if(groupId)await connectGroup(groupId);else showSetup()}catch(e){showSetup("Firebase setup error: "+e.message+" Check Anonymous Authentication and Firestore rules.");status("Setup required");console.error(e)}
+</script></body></html>
