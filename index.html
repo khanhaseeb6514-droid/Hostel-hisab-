@@ -18,6 +18,13 @@ input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px soli
 @media(max-width:480px){.grid,.names{grid-template-columns:1fr}.hero h1{font-size:23px}}
 </style>
 </head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+  </script>
 <body><main>
 <div class="hero"><div class="topline"><div><h1>🏠 Hostel Hisab</h1><p>4 doston ka shared kharcha tracker</p></div><span id="sync" style="font-size:12px">Connecting…</span></div></div>
 <section class="card" id="setup"><h2>Apna hostel group banayein</h2><p class="muted">Ek dost group banaye aur invite link baqi 3 doston ko WhatsApp par bheje.</p><button class="wide" id="create">Create New Group</button><p class="note" id="setupMsg">Agar aapko invite link mila hai, us link ko isi browser mein open karein.</p></section>
